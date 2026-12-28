@@ -78,3 +78,13 @@ v2.4.0 – GitHub Packaging and Release Prep
 - Added `LICENSE` (MIT) and `requirements.txt` for users and contributors.
 - Verified that compiled `.exe` release stayed under 100MB for GitHub compatibility.
 - Created `changelog.txt` and prepared release notes for version tagging.
+
+v2.5.0
+------
+- Embedded schema 7 and multi-account JSON import.
+- Account merge preview, identity-aware duplicate handling, verified
+  staged saves and timestamped backups on replacement.
+- Player JSON export, account and database comparison, offline diagnostics.
+- Redesigned interface and original toolkit logo.
+- Black/red/silver default, black/gold and icon-match themes.
+- Saved per-user theme preference and responsive layout.

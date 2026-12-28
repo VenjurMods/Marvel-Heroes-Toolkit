@@ -1,0 +1,44 @@
+Marvel Heroes Toolkit v2.5.0
+
+Original project: VenjurMods/Marvel-Heroes-Toolkit (MIT).
+https://github.com/VenjurMods/Marvel-Heroes-Toolkit
+Reviewed upstream baseline: f2c5fa7318cd94ee76e97c79d0ccf872a0e6d0ab
+The release derives from the user-approved 2.5.0 RC3 Windows build.
+The release changes display and assembly version metadata and documentation.
+Runtime/ files are identical to RC3.
+
+On Windows, Development/Rebuild.cmd compiles the included host sources
+using the .NET Framework compiler, then runs the synthetic test suite.
+The distributed x64 launcher was built with Roslyn SDK 10.0.100 and
+.NET Framework 4.8 reference assemblies. The HTML and icon are embedded.
+The desktop host uses local WebView2 and invokes the bundled CPython
+3.14.11 runtime. See Runtime/LICENSE.txt and WebView2 license notice.
+The theme setting is stored in the current user's local application data.
+
+TEST COVERAGE
+Synthetic conversion, merge, verification, backups, account export,
+duplicate handling, lossless signed 64-bit integers and binary data.
+50 tests passed on Linux Python 3.12 and 3.13. Chromium UI testing used
+a simulated native bridge with the actual conversion engine. RC3 covered
+all three themes and six window sizes, including selection persistence.
+The approved RC3 was exercised on Windows by a user. The final launcher
+was cross-built, with no engine changes. Native release smoke testing
+on Windows remains recommended; no claim of independent in-game testing.
+
+LIMITS
+Standard SQLite schema 7 is emitted. Compatible legacy schemas 3-6
+can be read, with obsolete override data dropped and missing legacy flags
+and logout time defaulted. Actual compatibility was exercised with an
+empty schema-3 template and a populated schema-7 database. A new database
+has the embedded standard schema, not arbitrary custom indexes, triggers
+or views. Unknown layouts are rejected. Blob values are checked byte for
+byte; game-specific archive contents are not decoded. Existing unresolved
+items stay in merged databases and are reported. Per-account JSON omits
+server-wide guild information and unresolved inventory.
+
+THIRD-PARTY COMPONENTS
+Original MIT license: ../LICENSE.txt.
+Microsoft WebView2 SDK v1.0.3537.50: ../WebView2-LICENSE.txt.
+https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3537.50
+CPython 3.14.11 x64 embeddable distribution: ../Runtime/LICENSE.txt.
+https://www.python.org/downloads/release/python-31411/

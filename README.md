@@ -1,50 +1,44 @@
-# Marvel Heroes Toolkit
+# Marvel Heroes Toolkit v2.5.0
 
-A custom GUI tool for converting, importing, and managing account data from Marvel Heroes into an SQLite database format.
+An unofficial, offline Windows utility for managing Marvel Heroes account data with [MHServerEmu](https://github.com/Crypto137/MHServerEmu). Developed and maintained by **VenjurMods**.
 
-## Features
+[Releases and Windows downloads](https://github.com/VenjurMods/Marvel-Heroes-Toolkit/releases) · [What's new](RELEASE-NOTES.md) · [Full changelog](changelog.txt)
 
-- Import JSON account exports into a `.db` file
-- Merge two SQLite account files
-- View detailed log output per tab
-- Clean, icon-based interface with tab separation
-- Support for `CLEAN_Account.db` as a base schema
+## What's new in v2.5.0
 
-## Getting Started
+- Updated for the MHServerEmu schema-7 account database format, with the standard schema built in.
+- Import one or multiple account JSON exports into a single SQLite database.
+- Preview and merge accounts, handle duplicate identities with Skip or Replace, and save a new verified database.
+- Export a selected player account as JSON.
+- Verify databases and JSON files, compare account data, and run offline diagnostics.
+- Staged writes, integrity checks and verified backups before confirmed replacement.
+- Redesigned interface with drag-and-drop, the original toolkit icon, three selectable themes, and saved theme preferences.
 
-### Requirements
+## Installation
 
-- Python 3.9+
-- Tkinter (included with most Python installations)
-- No external packages required by default
+For the v2.5.0 Windows build, download `Marvel-Heroes-Toolkit-2.5.0-Windows-x64.zip` when it is available on the [Releases page](https://github.com/VenjurMods/Marvel-Heroes-Toolkit/releases). Extract the entire ZIP, then launch `MarvelHeroesToolkit.exe`.
 
-### Running the App
+Requirements:
+- 64-bit Windows 10 or 11
+- .NET Framework 4.8
+- Microsoft Edge WebView2 Runtime
 
-```bash
-python marvel_heroes_gui.py
-```
+Python is bundled in the Windows package. The launcher is unsigned, so Windows may display a security prompt.
 
-The GUI will open with two main tabs:
-- **Convert JSON to DB**: Choose a `.json` file and a base `.db` file (like `CLEAN_Account.db`)
-- **Merge DB Files**: Combine records from one DB into another
+## Compatibility and safety
 
-### Building to .EXE (Optional)
+Use closed, consistent offline database copies and keep a full backup. The toolkit emits standard schema 7. Compatible older schemas 3–6 can be read, subject to the limitations in [build and test notes](Development/BUILD-AND-TESTS.txt). Unknown layouts are rejected. Custom indexes, triggers and views are not copied to new databases. Per-account JSON exports omit server-wide guild data and unresolved inventory records, and contain sensitive login data; keep them private.
 
-If you'd like to generate a standalone `.exe`:
+## Source and testing
 
-```bash
-pyinstaller --noconsole --onefile --icon=marvel_toolkit.ico marvel_heroes_gui.spec
-```
+- [Runtime](Runtime/) contains the Python conversion engine and synthetic tests.
+- [Development](Development/) contains the WinForms host, interface, embedded schema, icon and build instructions.
+- [Build from source](Development/BUILD-FROM-SOURCE.md)
 
-Or run the included `build.bat` on Windows if you have PyInstaller installed.
+All 50 synthetic regression checks pass. The final release launcher was cross-built from the approved RC3 source; native Windows smoke testing of the final launcher is recommended.
 
-### Sample Files
+## License and credits
 
-- `CLEAN_Account.db`: base SQLite structure for import
-- `marvel_toolkit.ico`: icon used in the compiled `.exe`
+Original toolkit and icon by VenjurMods. The toolkit source remains free and open source under the [MIT license](LICENSE). Separate license notices apply to third-party runtime components.
 
-## Notes
-
-- The app includes per-tab log windows.
-- Data is not auto-saved — always ensure your target DB is backed up before import/merge.
-
+Thank you to the Marvel Heroes community and MHServerEmu development team. This is an unofficial, noncommercial fan utility. Marvel Heroes and associated marks belong to their respective owners; no endorsement or affiliation is implied.

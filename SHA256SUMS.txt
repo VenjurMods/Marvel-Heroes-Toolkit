@@ -1,0 +1,2 @@
+77f74f92f872f9ce8964101d86b34e3ab3498421c8bcaed269794573056b6314  Marvel-Heroes-Toolkit-2.5.0-Windows-x64.zip
+08d675306c9e0c8b776aede19bf717726252efb169c5de0bd0bc7c76b719206f  Marvel-Heroes-Toolkit-2.5.0-Source.zip
